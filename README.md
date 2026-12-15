@@ -25,3 +25,16 @@
 - 密钥只进安全凭据库，不进聊天/代码/仓库
 - 改文件、给他人发消息前确认范围
 - 多快好省：能降级不硬等，消耗设熔断
+
+## 语言构成（按组件选，不单一）
+| 组件 | 语言 | 为什么 |
+|---|---|---|
+| 云端兜底调度 scripts/ai-run-cloud.py | Python | 脚本生态、快速路由 |
+| 健康探针 src/health.ts | TypeScript | Web/API 探活、类型安全 |
+| 委派队列 db/delegation-queue.sql | SQL | 原子认领、防重复执行 |
+| 安装胶水 install.sh | Shell | 环境检查 |
+| 维护模板/文档 | Markdown | 人读、贴进定时任务 |
+CI 见 .github/workflows/ci.yml（TS 探针 + Python 编译 + Shell 语法）。
+
+## 云端直装（新增）
+五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
