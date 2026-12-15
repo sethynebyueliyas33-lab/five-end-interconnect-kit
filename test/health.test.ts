@@ -25,8 +25,16 @@ describe("probe", () => {
   let baseUrl: string;
 
   before(async () => {
+    let flakyHits = 0;
     server = http.createServer((req, res) => {
-      if (req.url === "/200") {
+      if (req.url === "/flaky") {
+        flakyHits++;
+        res.writeHead(flakyHits === 1 ? 503 : 200);
+        res.end(flakyHits === 1 ? "unavailable" : "ok");
+      } else if (req.url === "/404") {
+        res.writeHead(404);
+        res.end("not found");
+      } else if (req.url === "/200") {
         res.writeHead(200);
         res.end("ok");
       } else {
@@ -51,9 +59,23 @@ describe("probe", () => {
   });
 
   it("ok=false with status when status >= 500", async () => {
-    const res = await probe({ name: "err-svc", url: `${baseUrl}/503` });
+    const res = await probe({ name: "err-svc", url: `${baseUrl}/503` }, { retries: 2, backoffMs: 1 });
     assert.equal(res.ok, false);
     assert.equal(res.status, 503);
+  });
+
+  it("retries transient 5xx with backoff and recovers", async () => {
+    const res = await probe({ name: "flaky-svc", url: `${baseUrl}/flaky` }, { retries: 2, backoffMs: 1 });
+    assert.equal(res.ok, true);
+    assert.equal(res.status, 200);
+    assert.equal(res.attempts, 2);
+  });
+
+  it("does not retry definitive 4xx", async () => {
+    const res = await probe({ name: "nf-svc", url: `${baseUrl}/404` }, { retries: 2, backoffMs: 1 });
+    assert.equal(res.ok, true);
+    assert.equal(res.status, 404);
+    assert.equal(res.attempts, 1);
   });
 
   it("ok=false with error on connection failure", async () => {
@@ -61,7 +83,7 @@ describe("probe", () => {
     await new Promise<void>((resolve) => closed.listen(0, "127.0.0.1", resolve));
     const { port } = closed.address() as AddressInfo;
     await new Promise<void>((resolve) => closed.close(() => resolve()));
-    const res = await probe({ name: "down-svc", url: `http://127.0.0.1:${port}` }, 1000);
+    const res = await probe({ name: "down-svc", url: `http://127.0.0.1:${port}` }, { timeoutMs: 1000, retries: 1, backoffMs: 1 });
     assert.equal(res.ok, false);
     assert.ok(res.error);
   });

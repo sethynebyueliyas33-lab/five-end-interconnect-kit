@@ -36,5 +36,16 @@
 | 维护模板/文档 | Markdown | 人读、贴进定时任务 |
 CI 见 .github/workflows/ci.yml（TS 探针 + Python 编译 + Shell 语法）。
 
+## ai-run-cloud.py 要不要 TS 化（评估结论：不迁）
+它只是 subprocess 路由胶水：解析参数、拼命令、调子进程、失败降级。被调的
+model-router / Gemini 连接器 / 桥脚本本身都是 Python 入口，迁 TS 只多一层
+Node 运行时依赖、零类型收益（入参出参都是字符串），还丢 Python 快速改路由的
+便利。已抽 parse_args/build_command 可测函数并补 unittest（mock 子进程）。
+真正的 Web/API 面（健康探针）已是 TypeScript；哪天它长出 HTTP 服务或长连接
+状态，再迁不迟。
+
+探针重试：5xx/网络错误默认重试 2 次指数退避，4xx 不重试，结果带 attempts；
+FIVE_END_PROBE_RETRIES / FIVE_END_PROBE_BACKOFF_MS 可调。
+
 ## 云端直装（新增）
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。

@@ -1,1 +1,15 @@
-{"devDependencies":{"@types/node":"^22.0.0","typescript":"^5.0.0"},"name":"five-end-interconnect-kit","private":true,"scripts":{"health":"node src/health.ts","test":"node --test test/health.test.ts","typecheck":"tsc --noEmit"},"type":"module"}
+{
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "name": "five-end-interconnect-kit",
+  "private": true,
+  "scripts": {
+    "health": "node src/health.ts",
+    "test": "node --test test/health.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:py": "python3 -m unittest discover -s test -p \"test_*.py\""
+  },
+  "type": "module"
+}
