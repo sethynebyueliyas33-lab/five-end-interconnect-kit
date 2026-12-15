@@ -64,3 +64,7 @@ npm test` 三步需在 GitHub 网页端改 workflow。
 
 ## 云端直装（新增）
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
+
+## 抖音端（新增）
+抖音混剪账号作为发布与互动端接入：定岗、账号改造、发布、监听、保活与跨端路由，
+见 docs/douyin-kiki-mixcut.md。
