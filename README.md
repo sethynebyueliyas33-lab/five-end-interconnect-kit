@@ -47,5 +47,20 @@ Node 运行时依赖、零类型收益（入参出参都是字符串），还丢
 探针重试：5xx/网络错误默认重试 2 次指数退避，4xx 不重试，结果带 attempts；
 FIVE_END_PROBE_RETRIES / FIVE_END_PROBE_BACKOFF_MS 可调。
 
+## 本地验证（typecheck 已补齐）
+健康探针是 TypeScript，类型检查需要先装 devDependencies（typescript +
+@types/node，版本由 package-lock.json 锁定）：
+```bash
+npm ci            # 或 npm install
+npm run typecheck # tsc --noEmit，strict，覆盖 src + test
+npm test          # node --test，探针单测 7 例
+npm run test:py   # ai-run-cloud.py unittest
+npm run health    # 无探针时 rc=0；FIVE_END_PROBES=name=url,... 配置探针
+```
+实测（2026-12-15）：typecheck rc=0、单测 7/7、Python unittest 全过。
+注意：CI（.github/workflows/ci.yml）目前只跑探针冒烟 + Python 编译 +
+Shell 语法，还没跑 typecheck/test；要加 `npm ci && npm run typecheck &&
+npm test` 三步需在 GitHub 网页端改 workflow。
+
 ## 云端直装（新增）
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
