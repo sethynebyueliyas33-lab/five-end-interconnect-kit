@@ -1,17 +1,21 @@
 // Five-end health checker (TypeScript): probes each end's entry point.
 // Config via env: FIVE_END_PROBES="name=url,name2=url2"
-type Probe = { name: string; url: string };
-type Result = { name: string; ok: boolean; ms: number; status?: number; error?: string };
+import process from "node:process";
+import { pathToFileURL } from "node:url";
 
-function parseProbes(raw: string | undefined): Probe[] {
+export type Probe = { name: string; url: string };
+export type Result = { name: string; ok: boolean; ms: number; status?: number; error?: string };
+
+export function parseProbes(raw: string | undefined): Probe[] {
   if (!raw) return [];
   return raw.split(",").map((s) => {
     const i = s.indexOf("=");
+    if (i <= 0) return { name: "", url: "" };
     return { name: s.slice(0, i).trim(), url: s.slice(i + 1).trim() };
   }).filter((p) => p.name && p.url);
 }
 
-async function probe(p: Probe, timeoutMs = 8000): Promise<Result> {
+export async function probe(p: Probe, timeoutMs = 8000): Promise<Result> {
   const t0 = Date.now();
   try {
     const res = await fetch(p.url, { signal: AbortSignal.timeout(timeoutMs) });
@@ -21,11 +25,17 @@ async function probe(p: Probe, timeoutMs = 8000): Promise<Result> {
   }
 }
 
-const probes = parseProbes(process.env.FIVE_END_PROBES);
-if (probes.length === 0) {
-  console.log(JSON.stringify({ ok: true, note: "no probes configured; set FIVE_END_PROBES=name=url,..." }));
-} else {
+async function main(): Promise<void> {
+  const probes = parseProbes(process.env.FIVE_END_PROBES);
+  if (probes.length === 0) {
+    console.log(JSON.stringify({ ok: true, note: "no probes configured; set FIVE_END_PROBES=name=url,..." }));
+    return;
+  }
   const results = await Promise.all(probes.map((p) => probe(p)));
   console.log(JSON.stringify({ ok: results.every((r) => r.ok), results }, null, 2));
   process.exit(results.every((r) => r.ok) ? 0 : 1);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main();
 }
