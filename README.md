@@ -2,6 +2,8 @@
 
 把 Muse、微信 AI 助手、ChatGPT/dot、Gemini、Windows 本地五后端（Antigravity/Codex/ChatGPT/Dot/Gemini）
 接成一个互通系统：手机上就能调用每一端，电脑关机走云端兜底，每日自动化维护自检自修。
+2026-12-15 起扩到六端 + 抖音发布端：Cue 作为第六端专责 PPT/生图（docs/cue-sixth-end.md），
+抖音混剪账号作为发布与互动端（docs/douyin-kiki-mixcut.md）。仓库名保留 five-end，内容按六端维护。
 通用版：不含任何个人账号、密钥、IP，照着从零搭即可。
 
 ## 架构
@@ -10,7 +12,9 @@
       ├─ 微信 AI 助手 ─► 云端 agent（点名真调）
       ├─ ChatGPT/dot ─► 委派队列 ─► 执行器 ─► 结果回填+事件唤醒
       ├─ Gemini App ──► MCP 连接器（记忆/技能/下指令）
-      └─ Windows ai-run 五后端（PC 在线本体 / 关机云端版兜底）
+      ├─ Windows ai-run 五后端（PC 在线本体 / 关机云端版兜底）
+      ├─ Cue（第六端）─► 官方 API 直连 PPT agent + 反向桥轮询回主控
+      └─ 抖音混剪号 ───► 发布/评论/@/私信互动，数据回传主控复盘
 ```
 
 ## 从零开始（路径全表见 docs/paths-from-zero.md）
@@ -18,7 +22,9 @@
 2. Windows 装五后端并封装统一命令 ai-run（docs/windows-ai-run.md）
 3. 手机入口逐条验（docs/phone-routing.md）
 4. 云端版兜底 scripts/ai-run-cloud.py（PC 关机照调）
-5. 每日自动化维护 templates/daily-maintenance.md（贴进你的定时任务）
+5. 第六端 Cue：官方 API 主桥 + 反向桥轮询（docs/cue-sixth-end.md）
+6. 抖音发布端：定岗、账号改造、发布与监听（docs/douyin-kiki-mixcut.md）
+7. 每日自动化维护 templates/daily-maintenance.md（贴进你的定时任务）
 
 ## 铁律
 - 点名必真调，不冒充；走哪条路明说（本体/云端兜底）
@@ -58,13 +64,18 @@ npm run test:py   # ai-run-cloud.py unittest
 npm run health    # 无探针时 rc=0；FIVE_END_PROBES=name=url,... 配置探针
 ```
 实测（2026-12-15）：typecheck rc=0、单测 7/7、Python unittest 全过。
-注意：CI（.github/workflows/ci.yml）目前只跑探针冒烟 + Python 编译 +
-Shell 语法，还没跑 typecheck/test；要加 `npm ci && npm run typecheck &&
-npm test` 三步需在 GitHub 网页端改 workflow。
+CI（.github/workflows/ci.yml）已于 2026-12-15 经 GitHub 网页端上传新版并跑绿：
+npm install + typecheck + 单测 + Python unittest + 探针冒烟 + Python 编译 +
+Shell 语法。本地源 ci.yml 已与远端同版（workflows 路径 App 无写权限，改 CI 仍走网页端）。
 
-## 云端直装（新增）
+## 云端直装
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
 
-## 抖音端（新增）
+## 第六端 Cue（2026-12-15 新增）
+Cue 专责 PPT 与 GPT 生图：任意端收到 PPT 活主控直接调用；用户在 Cue 发话
+经反向桥自动转回主控。主桥官方 API 已实测全链通，反向桥轮询稳定性如实记录，
+见 docs/cue-sixth-end.md。
+
+## 抖音端（2026-12-15 新增）
 抖音混剪账号作为发布与互动端接入：定岗、账号改造、发布、监听、保活与跨端路由，
 见 docs/douyin-kiki-mixcut.md。
