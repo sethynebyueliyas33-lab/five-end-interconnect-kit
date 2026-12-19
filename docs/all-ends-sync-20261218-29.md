@@ -1,0 +1,7 @@
+# All-ends sync 2026-12-18 (package 29, generic)
+
+- WeChat agent: proactive "don't lurk" behavior removed in local code (selective reply only: mentions/quotes/direct questions/DMs), but the running daemon was not yet restarted — do not report the new rule live until restart is verified. Runtime reloaded to the multi-object-context build and verified logged in. Morning brief expression gate fixed so long/numbered content is not truncated.
+- Dispatch board: Cursor island added and verified (40 endpoints, warn, CLI installed not logged in, parked by owner decision). Packages 26-28 landed in the dot window; package 27/28 docs still pending push.
+- Egress: both reused tunnel and new connections down, Sydney unreachable, Taiwan exit down; guard self-healing, no owner scan needed. Node checker 20/25 with stale expectations (counts/prefixes not synced); REALITY TCP failures are a probe artifact, do not remove. Disk 72% past the lock line after auto-clean; pnpm prune awaiting owner call.
+- Background approval cards from mail triage piled up on the owner's phone; stopping the source unconfirmed — never ask the owner to approve, clear to zero.
+- X: image-fill rule cleanup finished (5 blurred-pad scheduled posts re-laid full-bleed), live queue 27 with zero additions under the exposure gate. HyperFrames verified locally; demo renders must run the full timeline to the closing card with music. Channels repost at 4/33, process keeps dying silently, resume only after ledger-vs-backend probe shows no duplicates.
