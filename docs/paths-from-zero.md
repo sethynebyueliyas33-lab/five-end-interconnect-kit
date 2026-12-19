@@ -19,5 +19,5 @@
 见 phone-routing.md。五入口逐条验，关机走云端版。
 
 ## D. 自动化维护
-templates/daily-maintenance.md：每日一轮，五端状态+兜底探针+订阅续订+消耗熔断，
+templates/daily-maintenance.md：每日一轮，多端状态+兜底探针+订阅续订+消耗熔断，
 自修优先，修不了报卡点，报告一句话。

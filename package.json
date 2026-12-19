@@ -11,5 +11,6 @@
     "typecheck": "tsc --noEmit",
     "test:py": "python3 -m unittest discover -s test -p \"test_*.py\""
   },
-  "type": "module"
+  "type": "module",
+  "description": "Multi-end AI interconnect kit: Muse + WeChat agent + ChatGPT/dot + Gemini + Windows ai-run + Cue + Douyin + Grok + Telegram + WhatsApp + Cursor, phone-first, cloud fallback, daily auto-maintenance"
 }

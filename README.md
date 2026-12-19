@@ -1,9 +1,12 @@
-# Five-End Interconnect Kit（五端互联套件）
+# Multi-End Interconnect Kit（多端互通套件）
 
-把 Muse、微信 AI 助手、ChatGPT/dot、Gemini、Windows 本地五后端（Antigravity/Codex/ChatGPT/Dot/Gemini）
-接成一个互通系统：手机上就能调用每一端，电脑关机走云端兜底，每日自动化维护自检自修。
-2026-12-15 起扩到六端 + 抖音发布端：Cue 作为第六端专责 PPT/生图（docs/cue-sixth-end.md），
-抖音混剪账号作为发布与互动端（docs/douyin-kiki-mixcut.md）。仓库名保留 five-end，内容按六端维护。
+仓库名保留 five-end-interconnect-kit（历史名，不改名断链接），内容早已不是五端：
+2026-12-19 现行口径是**多端互通**——Muse 主控、微信 AI 助手（KK）、ChatGPT/dot、
+Gemini、Windows ai-run 五后端（Antigravity/Codex/ChatGPT/Dot/Gemini）+ 云端兜底、
+Cue、抖音混剪发布端、Grok、Telegram、WhatsApp、Cursor、视频号发布端，
+Altare 新端待部署。手机上就能调用每一端，电脑关机走云端兜底，
+每日自动化维护自检自修。最新全端状态表见 docs/multi-end-status-20261219.md，
+逐包增量见 docs/all-ends-sync-*.md（已同步到第 32 包）。
 通用版：不含任何个人账号、密钥、IP，照着从零搭即可。
 
 ## 架构
@@ -13,8 +16,14 @@
       ├─ ChatGPT/dot ─► 委派队列 ─► 执行器 ─► 结果回填+事件唤醒
       ├─ Gemini App ──► MCP 连接器（记忆/技能/下指令）
       ├─ Windows ai-run 五后端（PC 在线本体 / 关机云端版兜底）
-      ├─ Cue（第六端）─► 官方 API 直连 PPT agent + 反向桥轮询回主控
-      └─ 抖音混剪号 ───► 发布/评论/@/私信互动，数据回传主控复盘
+      ├─ Cue ─────────► PPT/生图端（账号暂停申诉中，PPT 暂由主控接）
+      ├─ 抖音混剪号 ───► 发布/评论/@/私信互动 + 强相关养号，数据回传复盘
+      ├─ Grok ─────────► CLI + App MCP 反向桥，X 实时搜索强项
+      ├─ Telegram ─────► 个人号全功能 + 平台快搜（Bot 通道单独验活）
+      ├─ WhatsApp ─────► 第九端，已入多端调度台
+      ├─ Cursor ───────► CLI 已装未登录，先放着（续接走 API key 安全入口）
+      ├─ 视频号 ───────► 发布端，存量混剪逐条补发验回
+      └─ Altare ───────► 新端已注册待机主手机验证，未部署，只放可丢弃轻活
 ```
 
 ## 从零开始（路径全表见 docs/paths-from-zero.md）
@@ -22,9 +31,11 @@
 2. Windows 装五后端并封装统一命令 ai-run（docs/windows-ai-run.md）
 3. 手机入口逐条验（docs/phone-routing.md）
 4. 云端版兜底 scripts/ai-run-cloud.py（PC 关机照调）
-5. 第六端 Cue：官方 API 主桥 + 反向桥轮询（docs/cue-sixth-end.md）
+5. Cue 端：官方 API 主桥 + 反向桥轮询（docs/cue-sixth-end.md，含暂停现状）
 6. 抖音发布端：定岗、账号改造、发布与监听（docs/douyin-kiki-mixcut.md）
-7. 每日自动化维护 templates/daily-maintenance.md（贴进你的定时任务）
+7. Grok / Telegram 端：docs/grok-telegram-ends.md
+8. 其余端（WhatsApp/Cursor/视频号/Altare）与全端状态：docs/multi-end-status-20261219.md
+9. 每日自动化维护 templates/daily-maintenance.md（贴进你的定时任务）
 
 ## 铁律
 - 点名必真调，不冒充；走哪条路明说（本体/云端兜底）
@@ -71,11 +82,17 @@ Shell 语法。本地源 ci.yml 已与远端同版（workflows 路径 App 无写
 ## 云端直装
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
 
-## 第六端 Cue（2026-12-15 新增）
+## Cue 端（2026-12-15 新增，2026-12-16 起暂停）
 Cue 专责 PPT 与 GPT 生图：任意端收到 PPT 活主控直接调用；用户在 Cue 发话
-经反向桥自动转回主控。主桥官方 API 已实测全链通，反向桥轮询稳定性如实记录，
-见 docs/cue-sixth-end.md。
+经反向桥自动转回主控。2026-12-16 账户被暂停、API 403、桥已断，申诉中；
+PPT 活暂由主控自己接，解封后监听降频再开，不再高频轮询。见 docs/cue-sixth-end.md。
 
 ## 抖音端（2026-12-15 新增）
 抖音混剪账号作为发布与互动端接入：定岗、账号改造、发布、监听、保活与跨端路由，
-见 docs/douyin-kiki-mixcut.md。
+见 docs/douyin-kiki-mixcut.md。现状：云端登录活、作品持续更新；本地自动发通道
+登录验不过（卡加载/软拦截），养号只刷混剪强相关、撞拦截停手冷却。
+
+## Grok / Telegram / WhatsApp / Cursor / 视频号 / Altare
+Grok CLI+App 双向通（Bot 付费墙未开）；Telegram 个人号通、快搜为搜索入口；
+WhatsApp 第九端入调度台；Cursor CLI 已装未登录先放；视频号存量补发进行中；
+Altare 注册待验证未部署。逐端状态与分工见 docs/multi-end-status-20261219.md。
