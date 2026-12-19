@@ -3,10 +3,10 @@
 仓库名保留 five-end-interconnect-kit（历史名，不改名断链接），内容早已不是五端：
 2026-12-19 现行口径是**多端互通**——Muse 主控、微信 AI 助手（KK）、ChatGPT/dot、
 Gemini、Windows ai-run 五后端（Antigravity/Codex/ChatGPT/Dot/Gemini）+ 云端兜底、
-Cue、抖音混剪发布端、Grok、Telegram、WhatsApp、Cursor、视频号发布端，
-Altare 新端待部署。手机上就能调用每一端，电脑关机走云端兜底，
+Cue、抖音混剪发布端、Grok、Telegram、WhatsApp、Cursor、视频号发布端、ChatCut 视频工具端，
+Altare 已搁置（机主决定不搞，不催验证/部署，不报已上线）。手机上就能调用每一端，电脑关机走云端兜底，
 每日自动化维护自检自修。最新全端状态表见 docs/multi-end-status-20261219.md，
-逐包增量见 docs/all-ends-sync-*.md（已同步到第 32 包）。
+逐包增量见 docs/all-ends-sync-*.md（已同步到第 36 包）。
 通用版：不含任何个人账号、密钥、IP，照着从零搭即可。
 
 ## 架构
@@ -23,7 +23,8 @@ Altare 新端待部署。手机上就能调用每一端，电脑关机走云端�
       ├─ WhatsApp ─────► 第九端，已入多端调度台
       ├─ Cursor ───────► CLI 已装未登录，先放着（续接走 API key 安全入口）
       ├─ 视频号 ───────► 发布端，存量混剪逐条补发验回
-      └─ Altare ───────► 新端已注册待机主手机验证，未部署，只放可丢弃轻活
+      ├─ ChatCut ──────► hosted MCP 已授权真调验通，扣费生成/导出先报价后授权
+      └─ Altare ───────► 已搁置，未部署，机主不重新开口不催
 ```
 
 ## 从零开始（路径全表见 docs/paths-from-zero.md）
@@ -92,7 +93,7 @@ PPT 活暂由主控自己接，解封后监听降频再开，不再高频轮询�
 见 docs/douyin-kiki-mixcut.md。现状：云端登录活、作品持续更新；本地自动发通道
 登录验不过（卡加载/软拦截），养号只刷混剪强相关、撞拦截停手冷却。
 
-## Grok / Telegram / WhatsApp / Cursor / 视频号 / Altare
+## Grok / Telegram / WhatsApp / Cursor / 视频号 / ChatCut / Altare
 Grok CLI+App 双向通（Bot 付费墙未开）；Telegram 个人号通、快搜为搜索入口；
 WhatsApp 第九端入调度台；Cursor CLI 已装未登录先放；视频号存量补发进行中；
-Altare 注册待验证未部署。逐端状态与分工见 docs/multi-end-status-20261219.md。
+ChatCut hosted MCP 已授权真调验通（扣费类先报价后授权，调度台主岛待加）；Altare 已搁置未部署。逐端状态与分工见 docs/multi-end-status-20261219.md。
