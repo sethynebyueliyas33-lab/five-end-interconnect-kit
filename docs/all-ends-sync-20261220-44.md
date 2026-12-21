@@ -1,0 +1,8 @@
+# All-ends sync pack 44 (2026-12-20 01:53 CST, delta since pack 43)
+
+- X rule 190: hourly own-profile post-by-post nested sweep, clear unreplied comments under own posts before timeline; sweep script now sorts newest-first, record breakpoint on 429. Scheduled-post id is not the published-post id.
+- Freebies/recommendations must match the user profile and be large (Claude/GPT class), not generic small freebies; verified large offer and debunked offers recorded in the local pack. Four freebie posts landed, do not repost; on 344 daily limit switch egress instead of forcing the same exit. A WeChat Channels clip repost to X hit the 344 limit and is pending, not published.
+- Node speed-up landed and re-verified on both cloud providers (25/25 and 12/12 three-way checks); subscriptions refresh in place, no re-import.
+- KK logged in, do not prompt login; voice is intermittent (platform egress drops break auth, auto-recovers when egress returns), do not claim fully restored. Channels queue 25/41, pending 16 diversified with jittered evening slots, rename only possible in the mobile app and not yet verified, never label AI. Douyin login flag dead again but suspected slow-render false positive; do not prompt rescan.
+- Calls: no hidden-transcript setting, call records land in the chat the call was started from; switch to the Skydive side chat before calling. A stopped group-watch task stays stopped until re-ordered.
+- dot acknowledged pack 43. Cue still suspended, do not knock the bridge. Gemini over monthly fuse: cloud/agy, no probe. Grok x_search still 402. Packs 37-44 pending foreground push (33-36 already pushed, do not re-push).

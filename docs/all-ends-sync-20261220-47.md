@@ -1,0 +1,13 @@
+# All-ends sync pack 47 (2026-12-20)
+
+Generic increment, no personal accounts or credentials:
+
+- Four-platform publishing ramp: the target of 20 videos per platform per day is not opened at full volume on day one. Inventory de-duplicated subjects and real daily capacity first, pilot 2 per platform with read-back verification, then ramp 5 -> 10 -> 20 with jittered slots, same subject at least 6 hours apart across platforms, and never label content as AI-generated. Report the pilot stage honestly; do not claim the full target is reached.
+- Learning loop while publishing: study peer edits and read comment sections to learn real human speaking style; comment replies must be short human fragments, never AI-toned. A human-voice corpus (real short comments, banned AI phrases with rewrites, reply skeletons) backs every comment reply.
+- Backfill honesty: items already re-uploaded and verified public are removed from the to-do list and never re-uploaded; drafts pending owner approval are not published; deletions blocked by captcha or a disconnected device are reported as not deleted, not done.
+- Creator-console polling as the stable read path: when the public web UI serves a captcha interstitial, low-frequency read-only polling of the creator console APIs (works list, comments) is the fallback; endpoints that do not exist there (DMs, mentions, notices) are declared as gaps, and IP rotation is avoided because it kicks the session. Do not claim full cloud parity while gaps remain.
+- Every published video gets a response: comments under own videos are answered one by one, none skipped, same standard as chat replies.
+- Music-card rule finalized: playable cards only via the chat app's in-app music search; external services only send jump cards; direct-stream cards are banned because signed URLs expire. Verify original album, explicit version, and jump target before sending; read back plus screenshot after.
+- Volume floors stay minimums with no cap (blue posts >=50/root, green replies >=800/root); scheduled-post counts and projections never stop production. A correction draft blocked by a rate limit is reported as not scheduled.
+- Copy-paste deliverables: when the owner asks for an importable code string, text-only descriptions do not count as delivery; if the full string cannot be obtained, say so and keep digging other channels.
+- Infrastructure status is reported precisely: a broken new-connection path with working tunnel reuse is not a login drop; do not ask the owner to re-login. Background jobs still never trigger approval cards, and this repo's pending push (packs 37-47) waits for a foreground one-batch push; background never initiates it.
