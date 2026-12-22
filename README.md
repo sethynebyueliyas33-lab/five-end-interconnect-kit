@@ -4,9 +4,10 @@
 2026-12-20 现行口径是**多端互通**——Muse 主控、微信 AI 助手（KK）、ChatGPT/dot、
 Gemini、Windows ai-run 五后端（Antigravity/Codex/ChatGPT/Dot/Gemini）+ 云端兜底、
 Cue、抖音混剪发布端、Grok、Telegram、WhatsApp、Cursor、视频号发布端、ChatCut 视频工具端，
+Keenable AI 搜索端，
 Altare 已搁置（机主决定不搞，不催验证/部署，不报已上线）。手机上就能调用每一端，电脑关机走云端兜底，
 每日自动化维护自检自修。最新全端状态表见 docs/multi-end-status-20261219.md，
-逐包增量见 docs/all-ends-sync-*.md（已同步到第 64 包）。
+逐包增量见 docs/all-ends-sync-*.md（已同步到第 65 包）。
 通用版：不含任何个人账号、密钥、IP，照着从零搭即可。
 
 ## 架构
@@ -24,6 +25,7 @@ Altare 已搁置（机主决定不搞，不催验证/部署，不报已上线）
       ├─ Cursor ───────► CLI 已装未登录，先放着（续接走 API key 安全入口）
       ├─ 视频号 ───────► 发布端，存量混剪逐条补发验回
       ├─ ChatCut ──────► hosted MCP 已授权真调验通，扣费生成/导出先报价后授权
+      ├─ Keenable ─────► AI 搜索端，无 key 版真搜通，带 key 版待出口恢复复验
       └─ Altare ───────► 已搁置，未部署，机主不重新开口不催
 ```
 
@@ -93,7 +95,7 @@ PPT 活暂由主控自己接，解封后监听降频再开，不再高频轮询�
 见 docs/douyin-kiki-mixcut.md。现状：云端登录活、作品持续更新；本地自动发通道
 登录验不过（卡加载/软拦截），养号只刷混剪强相关、撞拦截停手冷却。
 
-## Grok / Telegram / WhatsApp / Cursor / 视频号 / ChatCut / Altare
+## Grok / Telegram / WhatsApp / Cursor / 视频号 / ChatCut / Keenable / Altare
 Grok CLI+App 双向通（Bot 付费墙未开）；Telegram 个人号通、快搜为搜索入口；
 WhatsApp 第九端入调度台；Cursor CLI 已装未登录先放；视频号存量补发进行中；
-ChatCut hosted MCP 已授权真调验通（扣费类先报价后授权，调度台主岛待加）；Altare 已搁置未部署。逐端状态与分工见 docs/multi-end-status-20261219.md。
+ChatCut hosted MCP 已授权真调验通（扣费类先报价后授权，调度台主岛待加）；Keenable AI 搜索端无 key 版真搜通、带 key 版待复验；Altare 已搁置未部署。逐端状态与分工见 docs/multi-end-status-20261219.md。
