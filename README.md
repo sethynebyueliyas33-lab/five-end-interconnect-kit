@@ -79,8 +79,9 @@ npm run health    # 无探针时 rc=0；FIVE_END_PROBES=name=url,... 配置探�
 ```
 实测（2026-12-15）：typecheck rc=0、单测 7/7、Python unittest 全过。
 CI（.github/workflows/ci.yml）已于 2026-12-15 经 GitHub 网页端上传新版并跑绿：
-npm install + typecheck + 单测 + Python unittest + 探针冒烟 + Python 编译 +
-Shell 语法。本地源 ci.yml 已与远端同版（workflows 路径 App 无写权限，改 CI 仍走网页端）。
+npm ci --ignore-scripts + typecheck + 单测 + Python unittest + 探针冒烟 +
+Python 编译 + Shell 语法 + 密钥形态扫描（permissions contents:read、
+并发取消旧跑）。
 
 ## 云端直装
 五后端本体装进云端 Linux，PC 关机手机照调，见 docs/cloud-direct-install.md。
