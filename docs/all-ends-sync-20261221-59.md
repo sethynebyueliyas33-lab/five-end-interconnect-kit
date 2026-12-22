@@ -1,0 +1,7 @@
+# All-ends sync 59 (2026-12-21, generic)
+
+- Collection repo: the curated skills collection is fully pushed (748/748 skill files verified in the git tree); copy must match the repo before any scheduled post goes out. Only the main skill file per skill is shipped, which is a documented caveat.
+- Hotspot scanning: when the local CLI is rate-gate queued, switch to an alternate path instead of reporting the round as not run; the scheduled job now defaults to the alternate route first. Curated-only posting and the machine-summary phrasing ban from pack 58 still apply.
+- Channels publishing: login recovered; resume from the ledger/background dedup count (28 published) to avoid duplicates, restart a repeatedly dying publisher rather than blindly continuing, and never report unconfirmed items as published. Keep the main bot login and the Channels login as separate states; never label content as AI-generated.
+- Mix cuts: a dialogue line with no clean original-audio source gets cut, not faked; one background track per video, opening music from the first seconds. Long-form compilations that violate the agreed form are scrapped back to the approved cut.
+- Network ends: brief tunnel drops self-heal; report each end's login/ack state separately (stored / acked / pending), never claim a pack is synced before its ack lands. One end remains suspended (do not knock it), one model API is over its monthly fuse (use web/alternate routes, no probe calls).

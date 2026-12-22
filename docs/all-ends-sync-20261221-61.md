@@ -1,0 +1,10 @@
+# All-ends sync 61 (2026-12-21, generic)
+
+- Posting policy: curated posts are now self-selected, self-made and posted directly by the agent; low-quality filler still never posts. A shadowban check found no throttling — low medians come from volume and reply share dilution; keep main posts curated, replies prioritized to large threads and own high-traffic posts, weak ones like-only.
+- Reply pipeline: fastest exit chosen by measured latency, quality gates unchanged; bottleneck is candidate supply/scanning, not send lanes — fix scanning before adding senders.
+- Channels queue: cadence changed to one item every two hours around the clock (supersedes prime-time-only spacing); pre-publish dedup moved from browser probe to a lightweight API call, never blind-post when dedup is unclear. Cloud migration inventory recorded: publish/edit/collections/drafts/comments/analytics migrated; rename/background/follower-lists/gifting/feed-interaction/certification/privacy/monetization stay in an offline queue.
+- Expression gate bug fixed: sentence dedup was unconditionally joining and eating newlines, truncating long group posts; minimal fix returns text unchanged when no duplicates, real duplicates still deduped, tests pass.
+- Fleet allocation: GPU batch, primary CPU batch, secondary CPU batch + large-file staging, node-only hosts, script runner, local orchestration only; secondary host access not yet established — do not report workloads as migrated until terminal-verified. Daily hunt retries its web connection each round, quiet on failure, checks balance/no-card/no-sole-copy before trial expiry.
+- New shared skills: character-swap video (split, bind character, handoff package, trial clip first) and 1:1 video replica (measure durations/cuts and composition grid before prompting, targeted rework only).
+- Dashboard: chats aligned, no new chats; two new host islands still not landed after repeated edit timeouts — do not claim they are in.
+- No credentials, subscription links, cookies, QR contents or exit IPs in this package.

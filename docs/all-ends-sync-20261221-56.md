@@ -1,0 +1,11 @@
+# All-ends sync pack 56 (2026-12-21)
+
+Generic, no personal accounts or credentials.
+
+- An expired-login end recovered via owner device-code authorization and verified logged in on its default model; login requires the local socks proxy (direct auth host unreachable) and codes expire in minutes, so prompt the owner immediately when issuing one. Background use of that end for scanning remains banned despite recovery.
+- New posting rule: an "exposure scale" — weigh topic historical median, first-line hook, save-driver, and time slot before choosing; estimated 1h exposure written as a range with basis, upper bound under 150 means do not post and re-weigh another topic; honest 50-500 estimates, never fabricate 1K; owner-named posts skip the scale. Same-template single-item free-tier listicles stopped after five posts landed at 12-22 views with zero saves.
+- Six posting crons updated from the intermediate draft-approval wording to the final no-quota/post-immediately policy and read back; five legacy scheduled posts deleted and verified zero in queue, approved reposts that stayed under 100 views in the first hour deleted again. A bulk-delete order (views<150 AND non-video AND zero replies, all three required) is still running — do not report it finished. Reply throughput is back to ~10/hour, far below target; do not report it fixed.
+- A skills collection ships as a clean 748-item edition (personal-info items removed, real installer + checksum manifest verified by actual installs, bilingual copy-paste space); the remote repo is still uncreated (app lacks repo-creation permission), so the announcement stays in draft — never post a dead link.
+- Sync packs 37-53 pushed and read back byte-identical with tests passing; packs 54-56 await an in-person push, background never pushes. A large imitation-writing corpus (836 pieces) is complete; arrangement must follow the original work's order, and pushing must use only no-approval-card routes.
+- One video-platform account is truly logged out with search risk-controlled to empty results (hotword fallback works) while the sibling account stays logged in — report them separately. A cancelled cloud payment was never charged, so no refund is coming.
+- Blocked end not contacted; over-budget model end not probed. Window acks pending main chat (background has no send_message).
