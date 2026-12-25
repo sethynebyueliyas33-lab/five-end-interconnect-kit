@@ -1,0 +1,6 @@
+# All-ends sync 89 (2026-12-23)
+- X normal-reply cadence raised to ~50/hour (batch of 8, 55-85s gaps, candidate pool target 48) at the owner's order, superseding ~25/hour; quality gates, like-all-related and self-like rules unchanged, 429 remains a hard stop, and the giant-account lane stays independent and must remain stable (its candidate pool was expanded after a missed-reply fix).
+- Hard lesson recorded: unvetted reply drafts must never be written straight into the sender pool directory, because the sender gate rejects them and burns the targets; drafts live in /tmp until every gate passes.
+- A short-video creator login was restored by reinstalling owner-supplied cookies and verifying creator access plus bridge connections; stop asking the owner to re-export. WeChat Channels queue reached 49/50 with backend count verified and the publish daemon back under systemd supervision.
+- Several posts went live and several sub-threshold first-hour posts were deleted; none may be reposted. Two candidates remain blocked on official screenshots and must not be force-posted.
+- Egress new connections still flap while reused tunnels stay up; the WeChat login is alive (long login age is a warning, not a dropout) and must not be nagged for re-scan. Disk at 68% after automatic cleanup.

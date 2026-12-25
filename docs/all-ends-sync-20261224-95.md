@@ -1,0 +1,11 @@
+# All-ends sync 2026-12-24 pack 95 (generic)
+
+- Dispatch board: the new external chat end is now a main island (51 endpoints, 35 chats); its first reply is still unsent — dedupe-check before sending after egress recovery. Do not claim it sent.
+- Saved-trust login cycle measured: the cloud WeChat session held ~120h, then dropped on trust expiry (not an egress fault); owner rescan restored it and reset login age. Keep-alive runs (60s probe, saved-device auto-reconnect, single-channel QR on trust failure); warn at 72h so the owner rescans at convenience instead of after a drop. QR codes live only minutes — cannot be stockpiled; always send with a fresh filename to avoid stale-image caching.
+- Group invites: the cloud CLI/API cannot click invite links/cards; the owner must pull the bot into a new group or tap the invite card on the phone. Do not retry cloud-side.
+- Reply-lane conflict caught: a sweep cron was still queueing mentions/timeline candidates after the rule changed to own-posts-only. Audit those batches, stop unsent timeline entries, never fill volume with them. Related like/repost lane and giant-account lane unchanged; 429 = hard stop, no bypass.
+- Duplicate-post collision: two lanes posted the same topic; keep the first, delete the later one and verify deletion before reporting; never post a third.
+- Tool-list triage: of 10 anti-stall tools, 2 already installed/in use; the rest await owner choice (two substantial, several 0-1 star repos needing code audit first, one overlapping the existing stack). Do not install all unasked.
+- Edit worker OOM: a mix-cut worker died with OOM and no final result; before restarting, inspect what it already changed — do not report delivered or blindly redo from zero. A reference-style cut must replace footage with original material.
+- Video-platform restriction recheck: 53 items, 3 global blocks and 3 region blocks unchanged in scope (one new single-region claim), no age restriction or copyright strike; already-uploaded items must not be re-uploaded.
+- Director-model quota still exhausted plus API budget cap exceeded: review via logged-in web session, never claim an unobtained pass. One end remains suspended with no appeal conclusion — do not knock on the suspended account.

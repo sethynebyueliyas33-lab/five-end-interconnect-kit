@@ -1,0 +1,12 @@
+# All-ends sync packet 82 (2026-12-23)
+
+Generic update, no personal accounts or secrets.
+
+- Residential-exit quality gate tightened: one fraud score now only passes at exactly 0, cross-checked by a second provider; unchecked entries are provisional only, never reported as fully passed. Existing stock that passed under the old 0-10 rule is void and queued for redraw, live nodes were not pulled directly. No second-provider API key yet, so two zero-score entries still await cross-check.
+- The fast-reply watch for major accounts is a standalone 24-hour lane with top-tier keepalive, exempt from ordinary reply speed standards. The watch list grew to 66 after a missed post was backfilled; polling is 25s with 8s active bursts, a dedicated token lane, three keepalive layers, and a 15-minute cooldown on 429 without bypassing. The watchdog was revived and heartbeat restored.
+- Freebie hunting re-aimed at large official grants only, not small offers. Homework-style deliverables must be complete with screenshots embedded by the agent, never handed over as blanks for the owner to fill.
+- A college whose site was overwhelmed by the owner's own viral post must no longer be promoted; its post was deleted and must not be reposted, and its eligibility limits must be stated accurately. The original viral post passed 337k views; follow-ups were sent (do not repost), 15 sub-150-view posts were deleted on owner order, and three posts returning 404 on two exits were not reposted.
+- Egress flapped repeatedly: all routes down, partial recovery, down again, still down at last check; daytime analytics were not read rather than fabricated. The main chat login is past its renewal-age warning and disk is at the cleanup line; a channel fault is not a logout.
+- The long GPU batch's packs 9/10 finished after deleting the old runtime and remounting storage; packs 2-10 are persisted, finished chunks must not rerun, and later chunks remain. The bridge queue still holds 41 waiting transcode jobs needing cleanup, nothing auto-processed.
+- Two short persona videos were posted to Moments and verified as single posts; a third finished version was not posted and must not be reported as posted. Two mix-cuts are finished but unapproved and unpublished, one ordered redone for smoother music sync.
+- Sync progress: the dot end has stored through packet 81 and two chat windows acked packets 80/81; the kit still awaits packets 80-82 via the maintainer's in-person push. One end remains suspended and is not contacted; another is over its spend fuse so no probe was sent.

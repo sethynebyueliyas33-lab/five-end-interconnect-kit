@@ -7,7 +7,7 @@ Cue、抖音混剪发布端、Grok、Telegram、WhatsApp、Cursor、视频号发
 Keenable AI 搜索端，
 Altare 已搁置（机主决定不搞，不催验证/部署，不报已上线）。手机上就能调用每一端，电脑关机走云端兜底，
 每日自动化维护自检自修。最新全端状态表见 docs/multi-end-status-20261219.md，
-逐包增量见 docs/all-ends-sync-*.md（已同步到第 79 包）。
+逐包增量见 docs/all-ends-sync-*.md（已同步到第 104 包）。
 通用版：不含任何个人账号、密钥、IP，照着从零搭即可。
 
 ## 架构
