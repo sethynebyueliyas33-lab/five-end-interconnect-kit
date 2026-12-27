@@ -73,11 +73,11 @@ FIVE_END_PROBE_RETRIES / FIVE_END_PROBE_BACKOFF_MS 可调。
 ```bash
 npm ci            # 或 npm install
 npm run typecheck # tsc --noEmit，strict，覆盖 src + test
-npm test          # node --test，探针单测 7 例
+npm test          # node --test，探针单测 9 例
 npm run test:py   # ai-run-cloud.py unittest
 npm run health    # 无探针时 rc=0；FIVE_END_PROBES=name=url,... 配置探针
 ```
-实测（2026-12-15）：typecheck rc=0、单测 7/7、Python unittest 全过。
+实测（2026-12-27）：typecheck rc=0、单测 9/9、Python unittest 全过。
 CI（.github/workflows/ci.yml）已于 2026-12-15 经 GitHub 网页端上传新版并跑绿：
 npm ci --ignore-scripts + typecheck + 单测 + Python unittest + 探针冒烟 +
 Python 编译 + Shell 语法 + 密钥形态扫描（permissions contents:read、

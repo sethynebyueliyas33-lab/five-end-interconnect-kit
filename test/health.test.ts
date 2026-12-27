@@ -78,6 +78,21 @@ describe("probe", () => {
     assert.equal(res.attempts, 1);
   });
 
+  it("caps excessive retries so a bad env value cannot hang the checker", async () => {
+    const res = await probe({ name: "err-svc", url: `${baseUrl}/503` }, { retries: 100, backoffMs: 1 });
+    assert.equal(res.ok, false);
+    assert.equal(res.attempts, 6);
+  });
+
+  it("normalizes negative/NaN options instead of skipping the probe", async () => {
+    const bad = await probe({ name: "err-svc", url: `${baseUrl}/503` }, { retries: -1, backoffMs: -5 });
+    assert.equal(bad.attempts, 1);
+    assert.equal(bad.status, 503);
+    const ok = await probe({ name: "ok-svc", url: `${baseUrl}/200` }, { timeoutMs: Number.NaN, retries: Number.NaN });
+    assert.equal(ok.ok, true);
+    assert.equal(ok.attempts, 1);
+  });
+
   it("ok=false with error on connection failure", async () => {
     const closed = http.createServer();
     await new Promise<void>((resolve) => closed.listen(0, "127.0.0.1", resolve));

@@ -21,9 +21,19 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 // Retry only transient failures (5xx / network error) with exponential
 // backoff; a 4xx is a definitive answer and is never retried.
+// Clamp caller/env-supplied numbers: a negative retries used to skip the
+// probe entirely (attempts=0, false failure), an oversized retries/backoff
+// could hang the checker for hours, and NaN poisoned every comparison.
+function clampInt(v: number | undefined, fallback: number, min: number, max: number): number {
+  if (v === undefined || !Number.isFinite(v)) return fallback;
+  return Math.min(max, Math.max(min, Math.floor(v)));
+}
+
 export async function probe(p: Probe, opts: number | ProbeOptions = {}): Promise<Result> {
-  const { timeoutMs = 8000, retries = 2, backoffMs = 500 } =
-    typeof opts === "number" ? { timeoutMs: opts } : opts;
+  const raw: ProbeOptions = typeof opts === "number" ? { timeoutMs: opts } : opts;
+  const timeoutMs = clampInt(raw.timeoutMs, 8000, 1, 60_000);
+  const retries = clampInt(raw.retries, 2, 0, 5);
+  const backoffMs = clampInt(raw.backoffMs, 500, 0, 10_000);
   const t0 = Date.now();
   let last: Result = { name: p.name, ok: false, ms: 0, attempts: 0 };
   for (let attempt = 1; attempt <= retries + 1; attempt++) {
